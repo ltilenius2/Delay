@@ -1,0 +1,689 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A71C8E012A0B1F0000F1A001 /* DelayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C8E0A2A0B1F0000F1A001 /* DelayApp.swift */; };
+		A71C8E022A0B1F0000F1A001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71C8E0B2A0B1F0000F1A001 /* ContentView.swift */; };
+		A71C8E032A0B1F0000F1A001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A71C8E0C2A0B1F0000F1A001 /* Assets.xcassets */; };
+		A71C8E042A0B1F0000F1A001 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A71C8E0D2A0B1F0000F1A001 /* Preview Assets.xcassets */; };
+		B11C8E502A0B1F0000F1A001 /* Color+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E302A0B1F0000F1A001 /* Color+Theme.swift */; };
+		B11C8E512A0B1F0000F1A001 /* Font+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E312A0B1F0000F1A001 /* Font+Theme.swift */; };
+		B11C8E522A0B1F0000F1A001 /* View+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E322A0B1F0000F1A001 /* View+Extensions.swift */; };
+		B11C8E532A0B1F0000F1A001 /* ScreenTimeData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E332A0B1F0000F1A001 /* ScreenTimeData.swift */; };
+		B11C8E542A0B1F0000F1A001 /* Goal.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E342A0B1F0000F1A001 /* Goal.swift */; };
+		B11C8E552A0B1F0000F1A001 /* BlockState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E352A0B1F0000F1A001 /* BlockState.swift */; };
+		B11C8E562A0B1F0000F1A001 /* MockDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E362A0B1F0000F1A001 /* MockDataService.swift */; };
+		B11C8E572A0B1F0000F1A001 /* CameraService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E372A0B1F0000F1A001 /* CameraService.swift */; };
+		D11C8E802A0B1F0000F1A001 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11C8E812A0B1F0000F1A001 /* NotificationService.swift */; };
+		B11C8E582A0B1F0000F1A001 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E382A0B1F0000F1A001 /* HomeViewModel.swift */; };
+		B11C8E592A0B1F0000F1A001 /* RulesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E392A0B1F0000F1A001 /* RulesViewModel.swift */; };
+		B11C8E5A2A0B1F0000F1A001 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E3A2A0B1F0000F1A001 /* SettingsViewModel.swift */; };
+		B11C8E5B2A0B1F0000F1A001 /* CarouselPageIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E3B2A0B1F0000F1A001 /* CarouselPageIndicator.swift */; };
+		B11C8E5C2A0B1F0000F1A001 /* ScreenTimeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E3C2A0B1F0000F1A001 /* ScreenTimeCard.swift */; };
+		B11C8E5D2A0B1F0000F1A001 /* PickupBarChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E3D2A0B1F0000F1A001 /* PickupBarChart.swift */; };
+		B11C8E5E2A0B1F0000F1A001 /* AppBreakdownChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E3E2A0B1F0000F1A001 /* AppBreakdownChart.swift */; };
+		B11C8E5F2A0B1F0000F1A001 /* BlockOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E3F2A0B1F0000F1A001 /* BlockOverlay.swift */; };
+		B11C8E602A0B1F0000F1A001 /* CameraOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E402A0B1F0000F1A001 /* CameraOverlay.swift */; };
+		B11C8E612A0B1F0000F1A001 /* GoalRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E412A0B1F0000F1A001 /* GoalRow.swift */; };
+		C11C8E702A0B1F0000F1A001 /* StreakCalendarCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11C8E712A0B1F0000F1A001 /* StreakCalendarCard.swift */; };
+		B11C8E622A0B1F0000F1A001 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E422A0B1F0000F1A001 /* HomeView.swift */; };
+		B11C8E632A0B1F0000F1A001 /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E432A0B1F0000F1A001 /* RulesView.swift */; };
+		B11C8E642A0B1F0000F1A001 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E442A0B1F0000F1A001 /* SettingsView.swift */; };
+		B11C8E652A0B1F0000F1A001 /* MenuSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11C8E452A0B1F0000F1A001 /* MenuSheet.swift */; };
+		E11C8E012A0B1F0000F1A001 /* DelayWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11C8E052A0B1F0000F1A001 /* DelayWidgetBundle.swift */; };
+		E11C8E022A0B1F0000F1A001 /* DelayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11C8E062A0B1F0000F1A001 /* DelayWidget.swift */; };
+		E11C8E192A0B1F0000F1A001 /* DailyGoalWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11C8E1A2A0B1F0000F1A001 /* DailyGoalWidget.swift */; };
+		E11C8E032A0B1F0000F1A001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E11C8E072A0B1F0000F1A001 /* Assets.xcassets */; };
+		E11C8E132A0B1F0000F1A001 /* DelayWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E11C8E042A0B1F0000F1A001 /* DelayWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E11C8E152A0B1F0000F1A001 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E11C8E142A0B1F0000F1A001 /* WidgetKit.framework */; };
+		E11C8E172A0B1F0000F1A001 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E11C8E162A0B1F0000F1A001 /* SwiftUI.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E11C8E102A0B1F0000F1A001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A71C8E1C2A0B1F0000F1A001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E11C8E0A2A0B1F0000F1A001;
+			remoteInfo = DelayWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E11C8E122A0B1F0000F1A001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E11C8E132A0B1F0000F1A001 /* DelayWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A71C8E052A0B1F0000F1A001 /* Delay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Delay.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A71C8E0A2A0B1F0000F1A001 /* DelayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DelayApp.swift; sourceTree = "<group>"; };
+		A71C8E0B2A0B1F0000F1A001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A71C8E0C2A0B1F0000F1A001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A71C8E0D2A0B1F0000F1A001 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		B11C8E302A0B1F0000F1A001 /* Color+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Theme.swift"; sourceTree = "<group>"; };
+		B11C8E312A0B1F0000F1A001 /* Font+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Font+Theme.swift"; sourceTree = "<group>"; };
+		B11C8E322A0B1F0000F1A001 /* View+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Extensions.swift"; sourceTree = "<group>"; };
+		B11C8E332A0B1F0000F1A001 /* ScreenTimeData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTimeData.swift; sourceTree = "<group>"; };
+		B11C8E342A0B1F0000F1A001 /* Goal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Goal.swift; sourceTree = "<group>"; };
+		B11C8E352A0B1F0000F1A001 /* BlockState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockState.swift; sourceTree = "<group>"; };
+		B11C8E362A0B1F0000F1A001 /* MockDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockDataService.swift; sourceTree = "<group>"; };
+		B11C8E372A0B1F0000F1A001 /* CameraService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraService.swift; sourceTree = "<group>"; };
+		D11C8E812A0B1F0000F1A001 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		B11C8E382A0B1F0000F1A001 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		B11C8E392A0B1F0000F1A001 /* RulesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesViewModel.swift; sourceTree = "<group>"; };
+		B11C8E3A2A0B1F0000F1A001 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+		B11C8E3B2A0B1F0000F1A001 /* CarouselPageIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarouselPageIndicator.swift; sourceTree = "<group>"; };
+		B11C8E3C2A0B1F0000F1A001 /* ScreenTimeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTimeCard.swift; sourceTree = "<group>"; };
+		B11C8E3D2A0B1F0000F1A001 /* PickupBarChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PickupBarChart.swift; sourceTree = "<group>"; };
+		B11C8E3E2A0B1F0000F1A001 /* AppBreakdownChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBreakdownChart.swift; sourceTree = "<group>"; };
+		B11C8E3F2A0B1F0000F1A001 /* BlockOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockOverlay.swift; sourceTree = "<group>"; };
+		B11C8E402A0B1F0000F1A001 /* CameraOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraOverlay.swift; sourceTree = "<group>"; };
+		B11C8E412A0B1F0000F1A001 /* GoalRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalRow.swift; sourceTree = "<group>"; };
+		B11C8E422A0B1F0000F1A001 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B11C8E432A0B1F0000F1A001 /* RulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesView.swift; sourceTree = "<group>"; };
+		B11C8E442A0B1F0000F1A001 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B11C8E452A0B1F0000F1A001 /* MenuSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuSheet.swift; sourceTree = "<group>"; };
+		C11C8E712A0B1F0000F1A001 /* StreakCalendarCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalendarCard.swift; sourceTree = "<group>"; };
+		E11C8E042A0B1F0000F1A001 /* DelayWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DelayWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E11C8E052A0B1F0000F1A001 /* DelayWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DelayWidgetBundle.swift; sourceTree = "<group>"; };
+		E11C8E062A0B1F0000F1A001 /* DelayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DelayWidget.swift; sourceTree = "<group>"; };
+		E11C8E1A2A0B1F0000F1A001 /* DailyGoalWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyGoalWidget.swift; sourceTree = "<group>"; };
+		E11C8E072A0B1F0000F1A001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E11C8E142A0B1F0000F1A001 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		E11C8E162A0B1F0000F1A001 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A71C8E062A0B1F0000F1A001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E11C8E082A0B1F0000F1A001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E11C8E172A0B1F0000F1A001 /* SwiftUI.framework in Frameworks */,
+				E11C8E152A0B1F0000F1A001 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A71C8E072A0B1F0000F1A001 = {
+			isa = PBXGroup;
+			children = (
+				A71C8E102A0B1F0000F1A001 /* Delay */,
+				E11C8E092A0B1F0000F1A001 /* DelayWidget */,
+				E11C8E182A0B1F0000F1A001 /* Frameworks */,
+				A71C8E082A0B1F0000F1A001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A71C8E082A0B1F0000F1A001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A71C8E052A0B1F0000F1A001 /* Delay.app */,
+				E11C8E042A0B1F0000F1A001 /* DelayWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A71C8E102A0B1F0000F1A001 /* Delay */ = {
+			isa = PBXGroup;
+			children = (
+				A71C8E112A0B1F0000F1A001 /* App */,
+				A71C8E122A0B1F0000F1A001 /* Views */,
+				A71C8E132A0B1F0000F1A001 /* Models */,
+				A71C8E142A0B1F0000F1A001 /* ViewModels */,
+				A71C8E152A0B1F0000F1A001 /* Services */,
+				A71C8E162A0B1F0000F1A001 /* Components */,
+				A71C8E172A0B1F0000F1A001 /* Extensions */,
+				A71C8E182A0B1F0000F1A001 /* Resources */,
+				A71C8E192A0B1F0000F1A001 /* Preview Content */,
+			);
+			path = Delay;
+			sourceTree = "<group>";
+		};
+		A71C8E112A0B1F0000F1A001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A71C8E0A2A0B1F0000F1A001 /* DelayApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A71C8E122A0B1F0000F1A001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A71C8E0B2A0B1F0000F1A001 /* ContentView.swift */,
+				B11C8E422A0B1F0000F1A001 /* HomeView.swift */,
+				B11C8E432A0B1F0000F1A001 /* RulesView.swift */,
+				B11C8E442A0B1F0000F1A001 /* SettingsView.swift */,
+				B11C8E452A0B1F0000F1A001 /* MenuSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A71C8E132A0B1F0000F1A001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B11C8E332A0B1F0000F1A001 /* ScreenTimeData.swift */,
+				B11C8E342A0B1F0000F1A001 /* Goal.swift */,
+				B11C8E352A0B1F0000F1A001 /* BlockState.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A71C8E142A0B1F0000F1A001 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B11C8E382A0B1F0000F1A001 /* HomeViewModel.swift */,
+				B11C8E392A0B1F0000F1A001 /* RulesViewModel.swift */,
+				B11C8E3A2A0B1F0000F1A001 /* SettingsViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		A71C8E152A0B1F0000F1A001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B11C8E362A0B1F0000F1A001 /* MockDataService.swift */,
+				B11C8E372A0B1F0000F1A001 /* CameraService.swift */,
+				D11C8E812A0B1F0000F1A001 /* NotificationService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A71C8E162A0B1F0000F1A001 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B11C8E3B2A0B1F0000F1A001 /* CarouselPageIndicator.swift */,
+				B11C8E3C2A0B1F0000F1A001 /* ScreenTimeCard.swift */,
+				B11C8E3D2A0B1F0000F1A001 /* PickupBarChart.swift */,
+				B11C8E3E2A0B1F0000F1A001 /* AppBreakdownChart.swift */,
+				B11C8E3F2A0B1F0000F1A001 /* BlockOverlay.swift */,
+				B11C8E402A0B1F0000F1A001 /* CameraOverlay.swift */,
+				B11C8E412A0B1F0000F1A001 /* GoalRow.swift */,
+				C11C8E712A0B1F0000F1A001 /* StreakCalendarCard.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		A71C8E172A0B1F0000F1A001 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				B11C8E302A0B1F0000F1A001 /* Color+Theme.swift */,
+				B11C8E312A0B1F0000F1A001 /* Font+Theme.swift */,
+				B11C8E322A0B1F0000F1A001 /* View+Extensions.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		A71C8E182A0B1F0000F1A001 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A71C8E0C2A0B1F0000F1A001 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A71C8E192A0B1F0000F1A001 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				A71C8E0D2A0B1F0000F1A001 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		E11C8E092A0B1F0000F1A001 /* DelayWidget */ = {
+			isa = PBXGroup;
+			children = (
+				E11C8E052A0B1F0000F1A001 /* DelayWidgetBundle.swift */,
+				E11C8E062A0B1F0000F1A001 /* DelayWidget.swift */,
+				E11C8E1A2A0B1F0000F1A001 /* DailyGoalWidget.swift */,
+				E11C8E072A0B1F0000F1A001 /* Assets.xcassets */,
+			);
+			path = DelayWidget;
+			sourceTree = "<group>";
+		};
+		E11C8E182A0B1F0000F1A001 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E11C8E142A0B1F0000F1A001 /* WidgetKit.framework */,
+				E11C8E162A0B1F0000F1A001 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A71C8E092A0B1F0000F1A001 /* Delay */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A71C8E202A0B1F0000F1A001 /* Build configuration list for PBXNativeTarget "Delay" */;
+			buildPhases = (
+				A71C8E1A2A0B1F0000F1A001 /* Sources */,
+				A71C8E062A0B1F0000F1A001 /* Frameworks */,
+				A71C8E1B2A0B1F0000F1A001 /* Resources */,
+				E11C8E122A0B1F0000F1A001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E11C8E112A0B1F0000F1A001 /* PBXTargetDependency */,
+			);
+			name = Delay;
+			productName = Delay;
+			productReference = A71C8E052A0B1F0000F1A001 /* Delay.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E11C8E0A2A0B1F0000F1A001 /* DelayWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E11C8E0F2A0B1F0000F1A001 /* Build configuration list for PBXNativeTarget "DelayWidgetExtension" */;
+			buildPhases = (
+				E11C8E0B2A0B1F0000F1A001 /* Sources */,
+				E11C8E082A0B1F0000F1A001 /* Frameworks */,
+				E11C8E0C2A0B1F0000F1A001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DelayWidgetExtension;
+			productName = DelayWidgetExtension;
+			productReference = E11C8E042A0B1F0000F1A001 /* DelayWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A71C8E1C2A0B1F0000F1A001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					A71C8E092A0B1F0000F1A001 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					E11C8E0A2A0B1F0000F1A001 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+				};
+			};
+			buildConfigurationList = A71C8E1D2A0B1F0000F1A001 /* Build configuration list for PBXProject "Delay" */;
+			compatibilityVersion = "Xcode 26.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A71C8E072A0B1F0000F1A001;
+			productRefGroup = A71C8E082A0B1F0000F1A001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A71C8E092A0B1F0000F1A001 /* Delay */,
+				E11C8E0A2A0B1F0000F1A001 /* DelayWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A71C8E1B2A0B1F0000F1A001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A71C8E042A0B1F0000F1A001 /* Preview Assets.xcassets in Resources */,
+				A71C8E032A0B1F0000F1A001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E11C8E0C2A0B1F0000F1A001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E11C8E032A0B1F0000F1A001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A71C8E1A2A0B1F0000F1A001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A71C8E022A0B1F0000F1A001 /* ContentView.swift in Sources */,
+				A71C8E012A0B1F0000F1A001 /* DelayApp.swift in Sources */,
+				B11C8E502A0B1F0000F1A001 /* Color+Theme.swift in Sources */,
+				B11C8E512A0B1F0000F1A001 /* Font+Theme.swift in Sources */,
+				B11C8E522A0B1F0000F1A001 /* View+Extensions.swift in Sources */,
+				B11C8E532A0B1F0000F1A001 /* ScreenTimeData.swift in Sources */,
+				B11C8E542A0B1F0000F1A001 /* Goal.swift in Sources */,
+				B11C8E552A0B1F0000F1A001 /* BlockState.swift in Sources */,
+				B11C8E562A0B1F0000F1A001 /* MockDataService.swift in Sources */,
+				B11C8E572A0B1F0000F1A001 /* CameraService.swift in Sources */,
+				D11C8E802A0B1F0000F1A001 /* NotificationService.swift in Sources */,
+				B11C8E582A0B1F0000F1A001 /* HomeViewModel.swift in Sources */,
+				B11C8E592A0B1F0000F1A001 /* RulesViewModel.swift in Sources */,
+				B11C8E5A2A0B1F0000F1A001 /* SettingsViewModel.swift in Sources */,
+				B11C8E5B2A0B1F0000F1A001 /* CarouselPageIndicator.swift in Sources */,
+				B11C8E5C2A0B1F0000F1A001 /* ScreenTimeCard.swift in Sources */,
+				B11C8E5D2A0B1F0000F1A001 /* PickupBarChart.swift in Sources */,
+				B11C8E5E2A0B1F0000F1A001 /* AppBreakdownChart.swift in Sources */,
+				B11C8E5F2A0B1F0000F1A001 /* BlockOverlay.swift in Sources */,
+				B11C8E602A0B1F0000F1A001 /* CameraOverlay.swift in Sources */,
+				B11C8E612A0B1F0000F1A001 /* GoalRow.swift in Sources */,
+				C11C8E702A0B1F0000F1A001 /* StreakCalendarCard.swift in Sources */,
+				B11C8E622A0B1F0000F1A001 /* HomeView.swift in Sources */,
+				B11C8E632A0B1F0000F1A001 /* RulesView.swift in Sources */,
+				B11C8E642A0B1F0000F1A001 /* SettingsView.swift in Sources */,
+				B11C8E652A0B1F0000F1A001 /* MenuSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E11C8E0B2A0B1F0000F1A001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E11C8E012A0B1F0000F1A001 /* DelayWidgetBundle.swift in Sources */,
+				E11C8E022A0B1F0000F1A001 /* DelayWidget.swift in Sources */,
+				E11C8E192A0B1F0000F1A001 /* DailyGoalWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E11C8E112A0B1F0000F1A001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E11C8E0A2A0B1F0000F1A001 /* DelayWidgetExtension */;
+			targetProxy = E11C8E102A0B1F0000F1A001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A71C8E1E2A0B1F0000F1A001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A71C8E1F2A0B1F0000F1A001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A71C8E212A0B1F0000F1A001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Delay/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Delay needs camera access to verify your goal completion photo.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.delay.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A71C8E222A0B1F0000F1A001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Delay/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Delay needs camera access to verify your goal completion photo.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.delay.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E11C8E0D2A0B1F0000F1A001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DelayWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DelayWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.delay.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E11C8E0E2A0B1F0000F1A001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DelayWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DelayWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.delay.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A71C8E1D2A0B1F0000F1A001 /* Build configuration list for PBXProject "Delay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A71C8E1E2A0B1F0000F1A001 /* Debug */,
+				A71C8E1F2A0B1F0000F1A001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A71C8E202A0B1F0000F1A001 /* Build configuration list for PBXNativeTarget "Delay" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A71C8E212A0B1F0000F1A001 /* Debug */,
+				A71C8E222A0B1F0000F1A001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E11C8E0F2A0B1F0000F1A001 /* Build configuration list for PBXNativeTarget "DelayWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E11C8E0D2A0B1F0000F1A001 /* Debug */,
+				E11C8E0E2A0B1F0000F1A001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A71C8E1C2A0B1F0000F1A001 /* Project object */;
+}
