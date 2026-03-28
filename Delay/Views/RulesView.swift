@@ -8,7 +8,7 @@ struct RulesView: View {
             // Header
             Text("Rules")
                 .font(.delayDisplay)
-                .foregroundStyle(DelayTheme.Colors.textPrimary)
+                .foregroundStyle(.white)
                 .padding(.horizontal, DelayTheme.Spacing.lg)
                 .padding(.top, DelayTheme.Spacing.md)
 
@@ -30,11 +30,15 @@ struct RulesView: View {
                     // Bedtime rules placeholder
                     bedtimePlaceholder
                 }
+                .padding(DelayTheme.Spacing.lg)
+                .background(DelayTheme.Colors.card)
+                .clipShape(RoundedRectangle(cornerRadius: DelayTheme.Radius.large))
+                .shadow(color: Color.black.opacity(0.06), radius: 8, x: 0, y: 2)
                 .padding(.horizontal, DelayTheme.Spacing.lg)
                 .padding(.top, DelayTheme.Spacing.lg)
             }
         }
-        .background(DelayTheme.Colors.background)
+        .delayGridBackground()
     }
 
     // MARK: - Goal Section Header
@@ -107,7 +111,7 @@ struct RulesView: View {
     private var emptyState: some View {
         VStack(spacing: 12) {
             Image(systemName: "target")
-                .font(.system(size: 36))
+                .font(.delayDisplay)
                 .foregroundStyle(DelayTheme.Colors.textTertiary)
 
             Text("No goals yet")
@@ -144,7 +148,7 @@ struct RulesView: View {
 
             HStack(spacing: 12) {
                 Image(systemName: "moon.fill")
-                    .font(.system(size: 18))
+                    .font(.delayHeadline)
                     .foregroundStyle(DelayTheme.Colors.textTertiary)
 
                 Text("Set a bedtime to automatically block apps")
