@@ -25,7 +25,7 @@ struct PickupBarChart: View {
         VStack(spacing: 0) {
             // Top label
             Text("PICKUPS")
-                .font(.system(size: 13, weight: .semibold))
+                .font(.delayCardLabel)
                 .foregroundStyle(DelayTheme.Colors.textSecondary)
                 .tracking(1.4)
                 .frame(maxWidth: .infinity)
@@ -42,9 +42,11 @@ struct PickupBarChart: View {
             // Trend badge
             HStack(spacing: 6) {
                 Image(systemName: "arrow.down.right")
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.delaySubheadline)
+                    .fontWeight(.bold)
                 Text("Below average")
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.delaySubheadline)
+                    .fontWeight(.medium)
             }
             .foregroundStyle(DelayTheme.Colors.success)
 

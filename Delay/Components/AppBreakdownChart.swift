@@ -21,7 +21,7 @@ struct AppBreakdownChart: View {
         VStack(spacing: 0) {
             // Top label
             Text("MOST USED")
-                .font(.system(size: 13, weight: .semibold))
+                .font(.delayCardLabel)
                 .foregroundStyle(DelayTheme.Colors.textSecondary)
                 .tracking(1.4)
                 .frame(maxWidth: .infinity)
@@ -39,9 +39,11 @@ struct AppBreakdownChart: View {
             // Trend badge
             HStack(spacing: 6) {
                 Image(systemName: "arrow.down.right")
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.delaySubheadline)
+                    .fontWeight(.bold)
                 Text("Below average")
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.delaySubheadline)
+                    .fontWeight(.medium)
             }
             .foregroundStyle(DelayTheme.Colors.success)
 
@@ -51,14 +53,14 @@ struct AppBreakdownChart: View {
                 ForEach(apps) { app in
                     HStack(spacing: 10) {
                         Image(systemName: app.iconName)
-                            .font(.system(size: 14))
+                            .font(.delaySubheadline)
                             .foregroundStyle(app.color)
                             .frame(width: 20)
 
                         Text(app.appName)
                             .font(.delayCaptionSmall)
                             .foregroundStyle(DelayTheme.Colors.textPrimary)
-                            .frame(width: 60, alignment: .leading)
+                            .frame(width: 66, alignment: .leading)
 
                         GeometryReader { geo in
                             RoundedRectangle(cornerRadius: 3)

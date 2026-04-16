@@ -5,14 +5,38 @@ struct ScreenTimeCard: View {
     @State private var isFloating = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    private var trendLabel: String {
+        if entry.totalMinutes == 0 { return "No sessions yet" }
+        if entry.totalMinutes < 30 { return "Getting started" }
+        if entry.totalMinutes < 60 { return "Good focus" }
+        return "Deep focus"
+    }
+
+    private var trendIcon: String {
+        entry.totalMinutes >= 30 ? "arrow.up.right" : "sparkles"
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             // Top label
-            Text("SCREEN TIME")
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(DelayTheme.Colors.textSecondary)
-                .tracking(1.4)
-                .frame(maxWidth: .infinity)
+            HStack(spacing: 8) {
+                Text("FOCUS TIME")
+                    .font(.delayCardLabel)
+                    .foregroundStyle(DelayTheme.Colors.textSecondary)
+                    .tracking(1.4)
+
+                Text("Today")
+                    .font(.delayCaptionSmall)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(DelayTheme.Colors.backgroundGradient)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(
+                        Capsule()
+                            .fill(DelayTheme.Colors.backgroundGradient.opacity(0.12))
+                    )
+            }
+            .frame(maxWidth: .infinity)
 
             Spacer()
 
@@ -27,7 +51,7 @@ struct ScreenTimeCard: View {
 
             Spacer().frame(height: 16)
 
-            Text(entry.formatted)
+            Text(entry.totalMinutes == 0 ? "0m" : entry.formatted)
                 .font(.delayTitle)
                 .foregroundStyle(DelayTheme.Colors.textPrimary)
                 .monospacedDigit()
@@ -36,12 +60,14 @@ struct ScreenTimeCard: View {
 
             // Trend badge
             HStack(spacing: 6) {
-                Image(systemName: "arrow.down.right")
-                    .font(.system(size: 14, weight: .bold))
-                Text("Below average")
-                    .font(.system(size: 14, weight: .medium))
+                Image(systemName: trendIcon)
+                    .font(.delaySubheadline)
+                    .fontWeight(.bold)
+                Text(trendLabel)
+                    .font(.delaySubheadline)
+                    .fontWeight(.medium)
             }
-            .foregroundStyle(DelayTheme.Colors.success)
+            .foregroundStyle(DelayTheme.Colors.backgroundGradient)
 
             Spacer()
         }

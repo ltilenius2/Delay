@@ -1,47 +1,44 @@
 import SwiftUI
 
-struct GoalRow: View {
-    let goal: Goal
+struct RuleRow: View {
+    let rule: Rule
     let onToggle: () -> Void
     let onDelete: () -> Void
 
     var body: some View {
-        HStack(spacing: 16) {
-            // Checkbox
-            Button(action: onToggle) {
-                ZStack {
-                    Circle()
-                        .stroke(
-                            goal.isCompleted ? DelayTheme.Colors.success : DelayTheme.Colors.textTertiary,
-                            lineWidth: 2
-                        )
-                        .frame(width: 24, height: 24)
+        HStack(spacing: 12) {
+            // Category icon
+            Image(systemName: rule.category.icon)
+                .font(.system(size: 14))
+                .foregroundStyle(rule.isEnabled ? rule.category.color : DelayTheme.Colors.textTertiary)
+                .frame(width: 28, height: 28)
+                .background(
+                    (rule.isEnabled ? rule.category.color : DelayTheme.Colors.textTertiary).opacity(0.12)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 6))
 
-                    if goal.isCompleted {
-                        Circle()
-                            .fill(DelayTheme.Colors.success)
-                            .frame(width: 24, height: 24)
+            // Name
+            VStack(alignment: .leading, spacing: 1) {
+                Text(rule.name)
+                    .font(.delayBody)
+                    .foregroundStyle(rule.isEnabled ? DelayTheme.Colors.textPrimary : DelayTheme.Colors.textTertiary)
+                    .lineLimit(1)
 
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(.white)
-                    }
-                }
+                Text("\(rule.formattedTime) · \(rule.intensity.rawValue)")
+                    .font(.delayCaptionSmall)
+                    .foregroundStyle(DelayTheme.Colors.textSecondary)
             }
-            .buttonStyle(.plain)
-
-            // Title
-            Text(goal.title)
-                .font(.delayBody)
-                .foregroundStyle(goal.isCompleted
-                    ? DelayTheme.Colors.textTertiary
-                    : DelayTheme.Colors.textPrimary)
-                .strikethrough(goal.isCompleted)
 
             Spacer()
+
+            // Category label
+            Text(rule.category.rawValue)
+                .font(.delayCaptionSmall)
+                .foregroundStyle(DelayTheme.Colors.textTertiary)
         }
-        .padding(.vertical, 14)
+        .padding(.vertical, 12)
         .contentShape(Rectangle())
+        .onTapGesture(perform: onToggle)
         .swipeActions(edge: .trailing) {
             Button(role: .destructive, action: onDelete) {
                 Label("Delete", systemImage: "trash")
@@ -52,13 +49,18 @@ struct GoalRow: View {
 
 #Preview {
     List {
-        GoalRow(
-            goal: Goal(title: "Go on a walk"),
+        RuleRow(
+            rule: Rule(name: "No late-night scrolling", category: .social, minuteLimit: 30, intensity: .delay5s),
             onToggle: {},
             onDelete: {}
         )
-        GoalRow(
-            goal: Goal(title: "Go to the gym", isCompleted: true),
+        RuleRow(
+            rule: Rule(name: "Gaming limit", category: .games, minuteLimit: 60, intensity: .fullBlock),
+            onToggle: {},
+            onDelete: {}
+        )
+        RuleRow(
+            rule: Rule(name: "News diet", category: .news, minuteLimit: 15, intensity: .nudge, isEnabled: false),
             onToggle: {},
             onDelete: {}
         )

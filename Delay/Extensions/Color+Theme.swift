@@ -7,8 +7,8 @@ enum DelayTheme {
     // MARK: Colors
 
     enum Colors {
-        // Primary — muted sage green
-        static let primary = Color(hex: "4d694e")
+        // Primary — black
+        static let primary = Color(hex: "1a1a1a")
         static let primaryForeground = Color(hex: "ffffff")
         static let primaryInverse = Color(hex: "ffffff")
 
@@ -16,9 +16,12 @@ enum DelayTheme {
         static let secondary = Color(hex: "e8e8e6")
         static let secondaryForeground = Color(hex: "2d2d2d")
 
-        // Accent — light sage
-        static let accent = Color(hex: "e4ece4")
-        static let accentForeground = Color(hex: "4d694e")
+        // Accent — light neutral
+        static let accent = Color(hex: "efefef")
+        static let accentForeground = Color(hex: "1a1a1a")
+
+        // Background gradient
+        static let backgroundGradient = Color(hex: "6C92CC")
 
         // Backgrounds
         static let background = Color(hex: "fafaf9")
@@ -40,14 +43,18 @@ enum DelayTheme {
         static let overlay = Color(hex: "2d2d2d").opacity(0.92)
 
         // Semantic
-        static let success = Color(hex: "4d694e")
+        static let success = Color(hex: "1a1a1a")
         static let error = Color(hex: "ef4444")
         static let destructive = Color(hex: "ef4444")
+
+        // Button
+        static let button = Color(hex: "333333")
+        static let buttonForeground = Color(hex: "ffffff")
 
         // Border & Input
         static let border = Color(hex: "d0d0ce")
         static let input = Color(hex: "d0d0ce")
-        static let ring = Color(hex: "4d694e")
+        static let ring = Color(hex: "1a1a1a")
     }
 
     // MARK: Spacing

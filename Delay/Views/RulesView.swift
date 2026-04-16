@@ -8,93 +8,56 @@ struct RulesView: View {
             // Header
             Text("Rules")
                 .font(.delayDisplay)
-                .foregroundStyle(DelayTheme.Colors.textPrimary)
+                .foregroundStyle(.white)
                 .padding(.horizontal, DelayTheme.Spacing.lg)
                 .padding(.top, DelayTheme.Spacing.md)
 
             ScrollView {
                 VStack(alignment: .leading, spacing: DelayTheme.Spacing.xl) {
-                    // Goal section
-                    goalSection
+                    // Section header
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Your rules")
+                            .font(.delayTitle)
+                            .foregroundStyle(DelayTheme.Colors.textPrimary)
 
-                    // Goal input
-                    goalInput
-
-                    // Goals list
-                    if viewModel.goals.isEmpty {
-                        emptyState
-                    } else {
-                        goalsList
+                        Text("Manage your screen time limits and blocking schedules")
+                            .font(.delayBody)
+                            .foregroundStyle(DelayTheme.Colors.textSecondary)
                     }
 
-                    // Bedtime rules placeholder
-                    bedtimePlaceholder
+                    // Rules list
+                    if viewModel.rules.isEmpty {
+                        emptyState
+                    } else {
+                        rulesList
+                    }
                 }
+                .padding(DelayTheme.Spacing.lg)
+                .background(DelayTheme.Colors.card)
+                .clipShape(RoundedRectangle(cornerRadius: DelayTheme.Radius.large))
+                .shadow(color: Color.black.opacity(0.06), radius: 8, x: 0, y: 2)
                 .padding(.horizontal, DelayTheme.Spacing.lg)
                 .padding(.top, DelayTheme.Spacing.lg)
             }
         }
-        .background(DelayTheme.Colors.background)
-    }
-
-    // MARK: - Goal Section Header
-
-    private var goalSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Set your goal")
-                .font(.delayTitle)
-                .foregroundStyle(DelayTheme.Colors.textPrimary)
-
-            Text("What will you do while your apps are blocked?")
-                .font(.delayBody)
-                .foregroundStyle(DelayTheme.Colors.textSecondary)
+        .delayGridBackground()
+        .task {
+            await viewModel.loadRules()
         }
     }
 
-    // MARK: - Goal Input
+    // MARK: - Rules List
 
-    private var goalInput: some View {
-        HStack(spacing: 12) {
-            TextField("Enter a goal...", text: $viewModel.newGoalText)
-                .font(.delayBody)
-                .padding(14)
-                .background(DelayTheme.Colors.card)
-                .clipShape(RoundedRectangle(cornerRadius: DelayTheme.Radius.small))
-                .overlay(
-                    RoundedRectangle(cornerRadius: DelayTheme.Radius.small)
-                        .stroke(DelayTheme.Colors.input, lineWidth: 1)
-                )
-                .onSubmit {
-                    viewModel.addGoal()
-                }
-
-            Button(action: { viewModel.addGoal() }) {
-                Text("Add")
-                    .font(.delayHeadline)
-                    .foregroundStyle(DelayTheme.Colors.primaryInverse)
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 14)
-                    .background(viewModel.canAddGoal
-                        ? DelayTheme.Colors.primary
-                        : DelayTheme.Colors.textTertiary)
-                    .clipShape(RoundedRectangle(cornerRadius: DelayTheme.Radius.small))
-            }
-            .disabled(!viewModel.canAddGoal)
-        }
-    }
-
-    // MARK: - Goals List
-
-    private var goalsList: some View {
+    private var rulesList: some View {
         VStack(spacing: 0) {
-            ForEach(viewModel.goals) { goal in
-                GoalRow(
-                    goal: goal,
-                    onToggle: { viewModel.toggleGoalCompletion(goal) },
-                    onDelete: { viewModel.deleteGoal(goal) }
+            ForEach(viewModel.rules) { rule in
+                RuleRow(
+                    rule: rule,
+                    onToggle: { viewModel.toggleRule(rule) },
+                    onDelete: { viewModel.deleteRule(rule) }
                 )
 
-                if goal.id != viewModel.goals.last?.id {
+                if rule.id != viewModel.rules.last?.id {
                     Divider()
                         .foregroundStyle(DelayTheme.Colors.border)
                 }
@@ -106,61 +69,20 @@ struct RulesView: View {
 
     private var emptyState: some View {
         VStack(spacing: 12) {
-            Image(systemName: "target")
-                .font(.system(size: 36))
+            Image(systemName: "shield")
+                .font(.delayDisplay)
                 .foregroundStyle(DelayTheme.Colors.textTertiary)
 
-            Text("No goals yet")
+            Text("No rules yet")
                 .font(.delayHeadline)
                 .foregroundStyle(DelayTheme.Colors.textSecondary)
 
-            Text("Add a goal above to get started")
+            Text("Add a rule to start managing your screen time")
                 .font(.delayBody)
                 .foregroundStyle(DelayTheme.Colors.textTertiary)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, DelayTheme.Spacing.xxl)
-    }
-
-    // MARK: - Bedtime Placeholder
-
-    private var bedtimePlaceholder: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Bedtime rules")
-                    .font(.delayTitle)
-                    .foregroundStyle(DelayTheme.Colors.textTertiary)
-
-                Spacer()
-
-                Text("Coming soon")
-                    .font(.delayCaptionSmall)
-                    .foregroundStyle(DelayTheme.Colors.textTertiary)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .background(DelayTheme.Colors.muted)
-                    .clipShape(Capsule())
-            }
-
-            HStack(spacing: 12) {
-                Image(systemName: "moon.fill")
-                    .font(.system(size: 18))
-                    .foregroundStyle(DelayTheme.Colors.textTertiary)
-
-                Text("Set a bedtime to automatically block apps")
-                    .font(.delayBody)
-                    .foregroundStyle(DelayTheme.Colors.textTertiary)
-            }
-            .padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(DelayTheme.Colors.card)
-            .clipShape(RoundedRectangle(cornerRadius: DelayTheme.Radius.small))
-            .overlay(
-                RoundedRectangle(cornerRadius: DelayTheme.Radius.small)
-                    .stroke(DelayTheme.Colors.border, lineWidth: 1)
-            )
-        }
-        .padding(.top, DelayTheme.Spacing.md)
     }
 }
 

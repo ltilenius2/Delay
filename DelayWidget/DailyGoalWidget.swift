@@ -1,19 +1,25 @@
 import WidgetKit
 import SwiftUI
 
+// MARK: - Shared Constants
+
+private let appGroupId = "group.com.delay.app"
+
 // MARK: - Timeline Provider
 
 struct GoalProvider: TimelineProvider {
     func placeholder(in context: Context) -> GoalEntry {
-        GoalEntry(date: .now, goals: Self.mockGoals)
+        GoalEntry(date: .now, completedCount: 1, totalCount: 3)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (GoalEntry) -> Void) {
-        completion(GoalEntry(date: .now, goals: Self.mockGoals))
+        let data = loadGoalData()
+        completion(GoalEntry(date: .now, completedCount: data.completed, totalCount: data.total))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<GoalEntry>) -> Void) {
-        let entry = GoalEntry(date: .now, goals: Self.mockGoals)
+        let data = loadGoalData()
+        let entry = GoalEntry(date: .now, completedCount: data.completed, totalCount: data.total)
         let midnight = Calendar.current.startOfDay(
             for: Calendar.current.date(byAdding: .day, value: 1, to: .now)!
         )
@@ -21,29 +27,21 @@ struct GoalProvider: TimelineProvider {
         completion(timeline)
     }
 
-    // Mock goals matching the app's RulesViewModel defaults
-    // In production, read from shared App Group UserDefaults
-    static let mockGoals: [WidgetGoal] = [
-        WidgetGoal(title: "Go on a walk", isCompleted: true),
-        WidgetGoal(title: "Go to the gym", isCompleted: false),
-        WidgetGoal(title: "Finish my to-do list", isCompleted: false),
-    ]
+    private func loadGoalData() -> (completed: Int, total: Int) {
+        let defaults = UserDefaults(suiteName: appGroupId)
+        let completed = defaults?.integer(forKey: "shared.focusesToday") ?? 0
+        let total = max(completed, 3) // Minimum 3 goals
+        return (completed, total)
+    }
 }
 
 // MARK: - Models
 
-struct WidgetGoal: Identifiable {
-    let id = UUID()
-    let title: String
-    let isCompleted: Bool
-}
-
 struct GoalEntry: TimelineEntry {
     let date: Date
-    let goals: [WidgetGoal]
+    let completedCount: Int
+    let totalCount: Int
 
-    var completedCount: Int { goals.filter(\.isCompleted).count }
-    var totalCount: Int { goals.count }
     var progress: Double {
         totalCount > 0 ? Double(completedCount) / Double(totalCount) : 0
     }
@@ -55,7 +53,7 @@ struct DailyGoalWidgetView: View {
     var entry: GoalEntry
     @Environment(\.widgetFamily) var family
 
-    private let primary = Color(red: 0.302, green: 0.412, blue: 0.306)
+    private let primary = Color(red: 0.102, green: 0.102, blue: 0.102)
     private let background = Color(red: 0.98, green: 0.98, blue: 0.976)
     private let textPrimary = Color(red: 0.176, green: 0.176, blue: 0.176)
     private let textSecondary = Color(red: 0.533, green: 0.533, blue: 0.533)
@@ -116,7 +114,6 @@ struct DailyGoalWidgetView: View {
 
     private var mediumWidget: some View {
         HStack(spacing: 16) {
-            // Progress ring
             VStack(spacing: 8) {
                 ZStack {
                     Circle()
@@ -141,48 +138,21 @@ struct DailyGoalWidgetView: View {
             }
             .frame(width: 60)
 
-            // Divider
             RoundedRectangle(cornerRadius: 1)
                 .fill(textTertiary.opacity(0.2))
                 .frame(width: 1)
                 .padding(.vertical, 4)
 
-            // Goals list
-            VStack(alignment: .leading, spacing: 6) {
-                ForEach(entry.goals.prefix(3)) { goal in
-                    HStack(spacing: 8) {
-                        ZStack {
-                            Circle()
-                                .stroke(
-                                    goal.isCompleted ? primary : textTertiary,
-                                    lineWidth: 1.5
-                                )
-                                .frame(width: 16, height: 16)
+            VStack(alignment: .leading, spacing: 8) {
+                Text(entry.completedCount == entry.totalCount
+                     ? "All goals completed!"
+                     : "\(entry.totalCount - entry.completedCount) goals remaining")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(textPrimary)
 
-                            if goal.isCompleted {
-                                Circle()
-                                    .fill(primary)
-                                    .frame(width: 16, height: 16)
-
-                                Image(systemName: "checkmark")
-                                    .font(.system(size: 8, weight: .bold))
-                                    .foregroundStyle(.white)
-                            }
-                        }
-
-                        Text(goal.title)
-                            .font(.system(size: 13, weight: goal.isCompleted ? .regular : .medium))
-                            .foregroundStyle(goal.isCompleted ? textTertiary : textPrimary)
-                            .strikethrough(goal.isCompleted)
-                            .lineLimit(1)
-                    }
-                }
-
-                if entry.goals.count > 3 {
-                    Text("+\(entry.goals.count - 3) more")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(textTertiary)
-                }
+                Text("Stay focused today")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(textTertiary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -211,11 +181,11 @@ struct DailyGoalWidget: Widget {
 #Preview(as: .systemSmall) {
     DailyGoalWidget()
 } timeline: {
-    GoalEntry(date: .now, goals: GoalProvider.mockGoals)
+    GoalEntry(date: .now, completedCount: 1, totalCount: 3)
 }
 
 #Preview(as: .systemMedium) {
     DailyGoalWidget()
 } timeline: {
-    GoalEntry(date: .now, goals: GoalProvider.mockGoals)
+    GoalEntry(date: .now, completedCount: 2, totalCount: 3)
 }
