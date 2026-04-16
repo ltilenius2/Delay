@@ -29,3 +29,6 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Secrets — never commit API keys
+Delay/Resources/Secrets.plist

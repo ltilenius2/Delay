@@ -32,7 +32,7 @@ struct MenuSheet: View {
                 Button(action: { dismiss() }) {
                     HStack(spacing: 16) {
                         Image(systemName: item.icon)
-                            .font(.system(size: 20))
+                            .font(.delayTitle3)
                             .foregroundStyle(DelayTheme.Colors.textSecondary)
                             .frame(width: 28)
 
@@ -43,7 +43,8 @@ struct MenuSheet: View {
                         Spacer()
 
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 14, weight: .medium))
+                            .font(.delaySubheadline)
+                            .fontWeight(.medium)
                             .foregroundStyle(DelayTheme.Colors.textTertiary)
                     }
                     .padding(.horizontal, DelayTheme.Spacing.lg)

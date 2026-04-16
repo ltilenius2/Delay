@@ -4,16 +4,16 @@ import SwiftUI
 
 /// A blue-to-white linear gradient with a white grid overlay
 struct GridGradientBackground: View {
-    var gridSpacing: CGFloat = 28
+    var gridSpacing: CGFloat = 56
     var gridLineWidth: CGFloat = 0.5
-    var gridOpacity: Double = 0.6
+    var gridOpacity: Double = 0.25
 
     var body: some View {
         ZStack {
             // Blue to white linear gradient (top to bottom)
             LinearGradient(
                 colors: [
-                    DelayTheme.Colors.primary,
+                    DelayTheme.Colors.backgroundGradient,
                     Color.white
                 ],
                 startPoint: .top,
@@ -75,22 +75,22 @@ extension View {
             .shadow(color: Color.black.opacity(0.06), radius: 8, x: 0, y: 2)
     }
 
-    /// Primary button: sage green background, white text, full width
+    /// Primary button: orange background, white text, full width
     func delayPrimaryButton() -> some View {
         self
             .font(.delayHeadline)
-            .foregroundStyle(DelayTheme.Colors.primaryForeground)
+            .foregroundStyle(DelayTheme.Colors.buttonForeground)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 18)
-            .background(DelayTheme.Colors.primary)
+            .background(DelayTheme.Colors.button)
             .clipShape(RoundedRectangle(cornerRadius: DelayTheme.Radius.medium))
     }
 
-    /// Secondary button: neutral background, green text, full width
+    /// Secondary button: neutral background, orange text, full width
     func delaySecondaryButton() -> some View {
         self
             .font(.delayHeadline)
-            .foregroundStyle(DelayTheme.Colors.primary)
+            .foregroundStyle(DelayTheme.Colors.button)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 18)
             .background(DelayTheme.Colors.secondary)

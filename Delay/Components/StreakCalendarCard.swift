@@ -46,7 +46,7 @@ struct StreakCalendarCard: View {
         VStack(spacing: 0) {
             // Top label
             Text("STREAK")
-                .font(.system(size: 13, weight: .semibold))
+                .font(.delayCardLabel)
                 .foregroundStyle(DelayTheme.Colors.textSecondary)
                 .tracking(1.4)
                 .frame(maxWidth: .infinity)
@@ -73,9 +73,11 @@ struct StreakCalendarCard: View {
             // Trend badge
             HStack(spacing: 6) {
                 Image(systemName: "arrow.up.right")
-                    .font(.system(size: 14, weight: .bold))
+                    .font(.delaySubheadline)
+                    .fontWeight(.bold)
                 Text("Above average")
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.delaySubheadline)
+                    .fontWeight(.medium)
             }
             .foregroundStyle(DelayTheme.Colors.success)
 
@@ -90,7 +92,7 @@ struct StreakCalendarCard: View {
 
                     VStack(spacing: 6) {
                         Text(Self.dayOfWeekFormatter.string(from: date).uppercased())
-                            .font(.system(size: 10, weight: .medium))
+                            .font(.delayCaptionSmall)
                             .foregroundStyle(DelayTheme.Colors.textTertiary)
 
                         ZStack {
@@ -106,7 +108,8 @@ struct StreakCalendarCard: View {
                             }
 
                             Text(Self.dayNumberFormatter.string(from: date))
-                                .font(.system(size: 14, weight: isToday ? .semibold : .regular))
+                                .font(.delaySubheadline)
+                                .fontWeight(isToday ? .semibold : .regular)
                                 .foregroundStyle(
                                     isCompleted ? .white : DelayTheme.Colors.textSecondary
                                 )

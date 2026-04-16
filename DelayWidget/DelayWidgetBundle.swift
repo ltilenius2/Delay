@@ -6,5 +6,6 @@ struct DelayWidgetBundle: WidgetBundle {
     var body: some Widget {
         DelayStreakWidget()
         DailyGoalWidget()
+        TimeSavedWidget()
     }
 }

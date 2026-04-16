@@ -7,25 +7,17 @@ final class CameraService: NSObject {
     var capturedImage: UIImage?
     var isAuthorized: Bool = false
     var isSessionRunning: Bool = false
+    var cameraPosition: AVCaptureDevice.Position = .back
 
-    private var session: AVCaptureSession?
+    private(set) var session: AVCaptureSession?
     private var photoOutput: AVCapturePhotoOutput?
 
-    var previewLayer: AVCaptureVideoPreviewLayer? {
-        guard let session else { return nil }
-        let layer = AVCaptureVideoPreviewLayer(session: session)
-        layer.videoGravity = .resizeAspectFill
-        return layer
-    }
-
-    func checkPermission() {
+    func checkPermission() async {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
             isAuthorized = true
         case .notDetermined:
-            Task {
-                isAuthorized = await AVCaptureDevice.requestAccess(for: .video)
-            }
+            isAuthorized = await AVCaptureDevice.requestAccess(for: .video)
         default:
             isAuthorized = false
         }
@@ -38,25 +30,30 @@ final class CameraService: NSObject {
         #else
         guard isAuthorized else { return }
 
-        let session = AVCaptureSession()
-        session.sessionPreset = .photo
+        let position = cameraPosition
+        let unsafeSelf = self
 
-        guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
-              let input = try? AVCaptureDeviceInput(device: camera) else { return }
+        Task.detached {
+            let session = AVCaptureSession()
+            session.sessionPreset = .photo
 
-        let output = AVCapturePhotoOutput()
+            guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position),
+                  let input = try? AVCaptureDeviceInput(device: camera) else { return }
 
-        if session.canAddInput(input) && session.canAddOutput(output) {
+            let output = AVCapturePhotoOutput()
+
+            guard session.canAddInput(input) && session.canAddOutput(output) else { return }
+
             session.addInput(input)
             session.addOutput(output)
-            self.session = session
-            self.photoOutput = output
+            session.startRunning()
 
-            Task.detached { [session] in
-                session.startRunning()
-                await MainActor.run {
-                    self.isSessionRunning = true
-                }
+            nonisolated(unsafe) let sendableSession = session
+            nonisolated(unsafe) let sendableOutput = output
+            await MainActor.run {
+                unsafeSelf.session = sendableSession
+                unsafeSelf.photoOutput = sendableOutput
+                unsafeSelf.isSessionRunning = true
             }
         }
         #endif
@@ -67,12 +64,41 @@ final class CameraService: NSObject {
         isSessionRunning = false
         return
         #else
-        Task.detached { [session] in
-            session?.stopRunning()
+        nonisolated(unsafe) let currentSession = self.session
+        self.isSessionRunning = false
+        self.session = nil
+        self.photoOutput = nil
+        Task.detached {
+            currentSession?.stopRunning()
+        }
+        #endif
+    }
+
+    func flipCamera() {
+        #if targetEnvironment(simulator)
+        cameraPosition = (cameraPosition == .back) ? .front : .back
+        return
+        #else
+        guard let session else { return }
+
+        let newPosition: AVCaptureDevice.Position = (cameraPosition == .back) ? .front : .back
+        nonisolated(unsafe) let capturedSession = session
+
+        Task.detached {
+            guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: newPosition),
+                  let newInput = try? AVCaptureDeviceInput(device: camera) else { return }
+
+            capturedSession.beginConfiguration()
+            if let currentInput = capturedSession.inputs.first as? AVCaptureDeviceInput {
+                capturedSession.removeInput(currentInput)
+            }
+            if capturedSession.canAddInput(newInput) {
+                capturedSession.addInput(newInput)
+            }
+            capturedSession.commitConfiguration()
+
             await MainActor.run {
-                self.isSessionRunning = false
-                self.session = nil
-                self.photoOutput = nil
+                self.cameraPosition = newPosition
             }
         }
         #endif

@@ -2,13 +2,30 @@ import SwiftUI
 
 @Observable @MainActor
 final class SettingsViewModel {
-    var notificationsEnabled: Bool = false
-    var blockIntensity: String = "Full"
-    var photoVerification: Bool = true
-    var hapticFeedback: Bool = true
+    var notificationsEnabled: Bool {
+        didSet { persistence.notificationsEnabled = notificationsEnabled }
+    }
+    var blockIntensity: String {
+        didSet { persistence.blockIntensity = blockIntensity }
+    }
+    var photoVerification: Bool {
+        didSet { persistence.photoVerification = photoVerification }
+    }
+    var hapticFeedback: Bool {
+        didSet { persistence.hapticFeedback = hapticFeedback }
+    }
     var testNotificationSent: Bool = false
 
+    private let persistence = PersistenceService.shared
+
     static let blockIntensityOptions = ["Full", "Partial"]
+
+    init() {
+        notificationsEnabled = persistence.notificationsEnabled
+        blockIntensity = persistence.blockIntensity
+        photoVerification = persistence.photoVerification
+        hapticFeedback = persistence.hapticFeedback
+    }
 
     func onAppear() {
         Task {
@@ -28,7 +45,6 @@ final class SettingsViewModel {
 
     func sendTestNotification() {
         Task {
-            // Ensure we have permission first
             if !NotificationService.shared.isAuthorized {
                 await NotificationService.shared.requestPermission()
             }
